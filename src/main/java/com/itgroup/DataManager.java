@@ -33,8 +33,24 @@ public class DataManager {
 
     public void selectWebtoon() {
 
-        String findWebtoon = "" ;
+        String findWebtoon = "김부장" ;
 
         Webtoon webtoon = wdao.selectWebtoon(findWebtoon);
+
+        if (webtoon == null){
+            System.out.println("없는 웹툰입니다.");
+
+        }else {
+            String title = webtoon.getTitle();
+            String author = webtoon.getAuthor();
+            String genre = webtoon.getGenre();
+            String serialdays = webtoon.getSerialdays();
+            String upserialdate = webtoon.getUpserialdate();
+            double rating = webtoon.getRating();
+            int ranking = webtoon.getRanking();
+            System.out.println(title+"\t"+author+"\t"+genre+"\t"+serialdays+"\t"+upserialdate+"\t"+rating+"\t"+ranking);
+        }
+
+
     }
 }

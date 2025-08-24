@@ -57,8 +57,49 @@ public class WebtoonDao extends SuperDao {
     }
 
 
-    public Webtoon selectWebtoon(String findWebtoon) {
+    public Webtoon selectWebtoon(String title) {
         Webtoon bean = null;
+        Connection conn = null;
+        PreparedStatement pstst = null;
+        ResultSet rs = null;
+
+
+        String sql = "select * from webtoon where title = ?";
+
+        try {
+            conn = super.getConnection();
+            pstst = conn.prepareStatement(sql);
+            pstst.setString(1,title);
+            rs = pstst.executeQuery();
+
+            if(rs.next()){
+                bean = new Webtoon();
+
+                bean.setTitle(rs.getString("title"));
+                bean.setAuthor(rs.getString("author"));
+                bean.setGenre(rs.getString("genre"));
+                bean.setSerialdays(rs.getString("serialdays"));
+                bean.setUpserialdate(rs.getString("upserialdate"));
+                bean.setRating(rs.getDouble("rating"));
+                bean.setRanking(rs.getInt("ranking"));
+
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+
+
+        }finally {
+            try {
+                if (rs != null){rs.close();}
+                if (pstst != null){pstst.close();}
+                if (conn != null){conn.close();}
+
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+
+        }
+
 
         return bean;
     }

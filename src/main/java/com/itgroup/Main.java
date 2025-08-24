@@ -11,7 +11,7 @@ public class Main {
         while (true) {
 
             System.out.println("메뉴 선택");
-            System.out.println("0: 종료, 1:모든 웹툰 조회, 2:단일 웹툰 조회, 3:요일 조회, 4:작가 조회, 5:장르 조회, 6:평점 높은순 조회, 7:순위 조회");
+            System.out.println("0: 종료, 1:모든 웹툰 조회, 2:단일 웹툰 조회, 3:웹툰 추가, 4:웹툰 수정, 5:웹툰 삭제, 6:평점 높은순 조회, 7:순위 조회");
 
             int menu = scan.nextInt();
 

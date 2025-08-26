@@ -260,5 +260,46 @@ public class WebtoonDao extends SuperDao {
             return cnt;
         }
     }
+
+    public List<Webtoon> selectWebtoonRanking() {
+        List<Webtoon> webtoons = new ArrayList<Webtoon>();
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = "select * from webtoon order by Ranking asc";
+        try {
+            conn = super.getConnection();
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Webtoon bean = new Webtoon();
+                bean.setTitle(rs.getString("title"));
+                bean.setAuthor(rs.getString("author"));
+                bean.setGenre(rs.getString("genre"));
+                bean.setSerialdays(rs.getString("serialdays"));
+                bean.setUpserialdate(rs.getString("upserialdate"));
+                bean.setRating(rs.getDouble("rating"));
+                bean.setRanking(rs.getInt("ranking"));
+                webtoons.add(bean);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (pstmt != null) {
+                    pstmt.close();
+                }
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return webtoons;
+    }
 }
 

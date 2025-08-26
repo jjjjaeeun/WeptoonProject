@@ -122,11 +122,11 @@ public class DataManager {
 
         cnt = wdao.updateWebtoon(bean);
 
-        if(cnt == -1){
+        if (cnt == -1) {
             System.out.println("업데이트 실패");
-        }else if (cnt == 1){
+        } else if (cnt == 1) {
             System.out.println("업데이트 성공");
-        }else {
+        } else {
 
         }
 
@@ -136,18 +136,32 @@ public class DataManager {
 
         int cnt = -1;
 
-        String title ="순돌이";
+        String title = "순돌이";
 
         cnt = wdao.deleteWebtoon(title);
 
-        if(cnt == -1){
+        if (cnt == -1) {
             System.out.println("삭제 실패");
-        }else if (cnt == 0){
+        } else if (cnt == 0) {
             System.out.println("삭제할 웹툰이 존재하지 않습니다.");
-        }else if (cnt > 0){
+        } else if (cnt > 0) {
             System.out.println("삭제 성공");
 
         }
     }
 
+    public void selectWebtoonRanking() {
+        List<Webtoon> webtoons = wdao.selectWebtoonRanking();
+        for (Webtoon bean : webtoons) {
+            String title = bean.getTitle();
+            String author = bean.getAuthor();
+            String genre = bean.getGenre();
+            String serialdays = bean.getSerialdays();
+            String upserialdate = bean.getUpserialdate();
+            double rating = bean.getRating();
+            int ranking = bean.getRanking();
+            System.out.println(title + "\t" + author + "\t" + genre + "\t" + serialdays + "\t" + upserialdate + "\t" + rating + "\t" + ranking);
+
+        }
+    }
 }

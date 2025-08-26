@@ -12,7 +12,6 @@ public class Main {
 
             System.out.println("메뉴 선택");
             System.out.println("0:종료, 1:모든 웹툰 조회, 2:단일 웹툰 조회, 3:웹툰 추가, 4:웹툰 수정, 5:웹툰 삭제, 6:높은 평점순 조회");
-            System.out.println("11:");
             int menu = scan.nextInt();
 
             switch (menu) {
@@ -36,7 +35,7 @@ public class Main {
                     dataManager.deleteWebtoon();
                     break;
                 case 6:
-
+                    dataManager.selectWebtoonRanking();
                     break;
 
 

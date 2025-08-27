@@ -16,6 +16,7 @@ public class DataManager {
         this.scan = new Scanner(System.in);
     }
 
+
     public void selectAllWebtoon() {
         List<Webtoon> webtoons = wdao.selectAll();
 
@@ -31,6 +32,7 @@ public class DataManager {
             int ranking = bean.getRanking();
             System.out.println(title + "\t" + author + "\t" + genre + "\t" + serialdays + "\t" + upserialdate + "\t" + rating + "\t" + ranking);
         }
+
     }
 
 
